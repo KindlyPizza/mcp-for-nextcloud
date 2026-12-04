@@ -46,7 +46,8 @@
             "move",
             "delete",
             "transfer",
-            "availability"
+            "availability",
+            "external"
         ],
         "people": [
             "read"

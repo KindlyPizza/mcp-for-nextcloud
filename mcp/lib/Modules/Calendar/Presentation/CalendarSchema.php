@@ -127,12 +127,12 @@ final class CalendarSchema {
 
 	/**
 	 * @param bool $allowEmpty update accepts [] to remove every attendee
-	 * @return array<string, mixed> guest list property: internal account ids only
+	 * @return array<string, mixed> guest list property: internal account ids, and e-mail addresses when the administrator allows external guests
 	 */
 	public static function attendees(bool $allowEmpty = false): array {
 		return [
 			'type' => 'array',
-			'items' => ['type' => 'string', 'minLength' => 1, 'maxLength' => 64],
+			'items' => ['type' => 'string', 'minLength' => 1, 'maxLength' => AttendeeResolver::MAX_ENTRY_LENGTH],
 			'minItems' => $allowEmpty ? 0 : 1,
 			'maxItems' => AttendeeResolver::MAX_ATTENDEES,
 			'uniqueItems' => true,

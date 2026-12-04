@@ -1556,6 +1556,7 @@
 		{"path":"lib/Modules/Calendar/Presentation/AlarmSchema.php","fqcn":"OCA\\Mcp\\Modules\\Calendar\\Presentation\\AlarmSchema","target":"stays","owner":"Modules\\Calendar","ticket":null},
 		{"path":"lib/Modules/Calendar/Presentation/AlarmPlan.php","fqcn":"OCA\\Mcp\\Modules\\Calendar\\Presentation\\AlarmPlan","target":"stays","owner":"Modules\\Calendar","ticket":null},
 		{"path":"lib/Modules/Calendar/Presentation/AlarmMessages.php","fqcn":"OCA\\Mcp\\Modules\\Calendar\\Presentation\\AlarmMessages","target":"stays","owner":"Modules\\Calendar","ticket":null},
+		{"path":"lib/Modules/Calendar/Presentation/ExternalGuestMessages.php","fqcn":"OCA\\Mcp\\Modules\\Calendar\\Presentation\\ExternalGuestMessages","target":"stays","owner":"Modules\\Calendar","ticket":null},
 		{"path":"lib/Modules/Calendar/Writing/AlarmReceipt.php","fqcn":"OCA\\Mcp\\Modules\\Calendar\\Writing\\AlarmReceipt","target":"stays","owner":"Modules\\Calendar","ticket":null},
 		{"path":"lib/Modules/Polls/Writing/PollWriteReceipt.php","fqcn":"OCA\\Mcp\\Modules\\Polls\\Writing\\PollWriteReceipt","target":"stays","owner":"Modules\\Polls","ticket":null},
 		{"path":"lib/Modules/Polls/Writing/PollWriteEffectFlow.php","fqcn":"OCA\\Mcp\\Modules\\Polls\\Writing\\PollWriteEffectFlow","target":"stays","owner":"Modules\\Polls","ticket":null},

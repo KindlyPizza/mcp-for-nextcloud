@@ -26,9 +26,10 @@ final class CalendarGuideNotes {
 				. 'which invitations would go out. Nothing is written until the very same call is repeated with '
 				. 'confirm: true, so show the plan to the user and wait for an explicit yes.',
 			'The plan of a create, update (when the time or the guests change), move or transfer can carry warnings: a '
-				. 'collision with another event of the target calendar, a participant who is busy or whose agenda could '
-				. 'not be checked, and a calendar that is not shared with the participants. Each warning has a type '
-				. '(collision, busy, unverifiable, calendarNotShared) and a message to read to the user. They never block: '
+				. 'collision with another event of the target calendar, a guest invited by e-mail outside this server, a '
+				. 'participant who is busy or whose agenda could not be checked, and a calendar that is not shared with '
+				. 'the participants. Each warning has a type (collision, external, busy, unverifiable, calendarNotShared) '
+				. 'and a message to read to the user. They never block: '
 				. 'tell the user and repeat the call with confirm: true only if the answer is still yes. When '
 				. 'sharedCalendars lists calendars the participants already see and suggestedCalendar is set, offer it; '
 				. 'when there are several, ask the user which one to use and repeat the call with that calendar. Other '

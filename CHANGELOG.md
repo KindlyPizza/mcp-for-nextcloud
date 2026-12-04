@@ -7,6 +7,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 All notable changes to the native Nextcloud app (`mcp/`). Versions follow `mcp/appinfo/info.xml`.
 
+## Unreleased
+
+### Added
+
+- **External e-mail guests in Calendar (`calendar.external`, denied by default):** with this permission, `calendar_create_event` and `calendar_update_event` accept a plain e-mail address in `attendees` for someone without an account on the server. The guest is written as the Calendar app writes one, so the native scheduler invites them by e-mail when the server sends invitation e-mails. The plan names every external guest in a new `external` warning, says that delivery is not confirmed and that later changes send further e-mails, and leaves them out of the shared-calendar suggestion. An account always wins over an address, the organizer and duplicate addresses are refused, and a missing account and an account without an e-mail stay indistinguishable. Without the permission, an address gets a refusal that names the permission. Entries in `attendees` may now be up to 254 characters long.
+
 ## 1.4.0 — 2026-11-13
 
 Minor release on top of 1.3.5. It adds routine reads and writes around the calendar, Talk, notifications, absence, user status, file tags and comments, mail attachments and Deck labels, plus two write routines that combine apps after one confirmation and a read-only meeting preparation. Every new permission is denied by default: an upgrade grants no new access, saved policies, groups and levels keep their effective grants, and a permission missing from a saved policy counts as denied. No database migration; updating from 1.3.5 needs no extra step.

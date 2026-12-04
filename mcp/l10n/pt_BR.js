@@ -1,6 +1,11 @@
 OC.L10N.register(
     "mcp",
     {
+    "external" : "participantes externos",
+    "attendee '%s' is not an account of this server. Inviting external e-mail addresses requires the calendar.external permission of this app. Ask an administrator." : "o participante '%s' não é uma conta deste servidor. Convidar endereços de e-mail externos exige a permissão calendar.external deste app. Consulte um administrador.",
+    "%s will be invited by e-mail outside this server. The e-mail is sent only if this server sends invitation e-mails, and delivery is not confirmed. Later changes or a cancellation send further e-mails, and a sent invitation cannot be recalled." : "%s será convidado por e-mail fora deste servidor. O e-mail só é enviado se este servidor enviar e-mails de convite, e a entrega não é confirmada. Alterações posteriores ou um cancelamento enviam novos e-mails, e um convite enviado não pode ser recolhido.",
+    "invite external guests" : "convidar participantes externos",
+    "Invite e-mail addresses outside this server as event guests; invitations leave the server by e-mail; starts off" : "Convidar endereços de e-mail fora deste servidor como participantes de eventos; os convites saem do servidor por e-mail; começa desligado",
     "Managing board labels requires the deck.labels permission of this app. Ask an administrator." : "Gerenciar etiquetas do quadro exige a permissão deck.labels deste app. Consulte um administrador.",
     "Create Deck label" : "Criar etiqueta do Deck",
     "Change Deck label" : "Alterar etiqueta do Deck",

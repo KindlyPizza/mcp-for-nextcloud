@@ -290,6 +290,22 @@ final class PlanWarningsTest extends CalendarTestCase {
 		self::assertNull($plan['suggestedCalendar']);
 	}
 
+	public function testExternalGuestsAreNamedAndLeftOutOfTheSharingSuggestion(): void {
+		$this->externalGranted = true;
+		$plan = $this->createPlan(['attendees' => ['guest@example.org']]);
+		self::assertSame(['guest@example.org será convidado por e-mail fora deste servidor. O e-mail só é enviado se este servidor enviar e-mails de convite, e a entrega não é confirmada. Alterações posteriores ou um cancelamento enviam novos e-mails, e um convite enviado não pode ser recolhido.'], self::messages($plan['warnings'], 'external'));
+		self::assertSame([], self::messages($plan['warnings'], 'calendarNotShared'));
+		self::assertSame([], $plan['sharedCalendars']);
+		$this->assertNoWrites();
+	}
+
+	public function testAccountGuestsKeepTheirSharingWarningNextToAnExternalOne(): void {
+		$this->externalGranted = true;
+		$plan = $this->createPlan(['attendees' => ['carla', 'guest@example.org']]);
+		self::assertCount(1, self::messages($plan['warnings'], 'external'));
+		self::assertSame(['O calendário Pessoal não é compartilhado com Carla Dias.'], self::messages($plan['warnings'], 'calendarNotShared'));
+	}
+
 	public function testWarningsNeverBlockTheConfirmedCall(): void {
 		$this->store->addObject(1, 'dentist.ics', self::ics("UID:dentist\nSUMMARY:Dentista\nDTSTART:20261001T173000Z\nDTEND:20261001T183000Z"));
 		$this->busyEmails = ['carla@example.invalid'];

@@ -921,7 +921,8 @@
                                         "move": false,
                                         "delete": false,
                                         "transfer": false,
-                                        "availability": false
+                                        "availability": false,
+                                        "external": false
                                     },
                                     "people": {
                                         "read": true
@@ -1157,6 +1158,10 @@
                                                 "groupIds": []
                                             },
                                             "availability": {
+                                                "source": "default",
+                                                "groupIds": []
+                                            },
+                                            "external": {
                                                 "source": "default",
                                                 "groupIds": []
                                             }
@@ -1474,7 +1479,8 @@
                                         "move": false,
                                         "delete": false,
                                         "transfer": false,
-                                        "availability": false
+                                        "availability": false,
+                                        "external": false
                                     },
                                     "people": {
                                         "read": true
@@ -1710,6 +1716,10 @@
                                                 "groupIds": []
                                             },
                                             "availability": {
+                                                "source": "default",
+                                                "groupIds": []
+                                            },
+                                            "external": {
                                                 "source": "default",
                                                 "groupIds": []
                                             }
@@ -2354,7 +2364,8 @@
                                         "move": false,
                                         "delete": false,
                                         "transfer": false,
-                                        "availability": false
+                                        "availability": false,
+                                        "external": false
                                     },
                                     "people": {
                                         "read": true
@@ -2590,6 +2601,10 @@
                                                 "groupIds": []
                                             },
                                             "availability": {
+                                                "source": "default",
+                                                "groupIds": []
+                                            },
+                                            "external": {
                                                 "source": "default",
                                                 "groupIds": []
                                             }
@@ -2907,7 +2922,8 @@
                                         "move": false,
                                         "delete": false,
                                         "transfer": false,
-                                        "availability": false
+                                        "availability": false,
+                                        "external": false
                                     },
                                     "people": {
                                         "read": true
@@ -3143,6 +3159,10 @@
                                                 "groupIds": []
                                             },
                                             "availability": {
+                                                "source": "default",
+                                                "groupIds": []
+                                            },
+                                            "external": {
                                                 "source": "default",
                                                 "groupIds": []
                                             }

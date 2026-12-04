@@ -20,7 +20,9 @@ final class GrantCatalog {
 		'deck' => ['read', 'create', 'edit', 'move', 'delete', 'labels'],
 		'contacts' => ['read', 'create', 'edit', 'delete'],
 		'tasks' => ['read', 'create', 'edit', 'delete'],
-		'calendar' => ['read', 'create', 'edit', 'move', 'delete', 'transfer', 'availability'],
+		// 'external' lets create and edit invite plain e-mail addresses outside the server as guests, on top of
+		// 'create' or 'edit'; the invitation leaves the server by e-mail, so it starts denied like every write.
+		'calendar' => ['read', 'create', 'edit', 'move', 'delete', 'transfer', 'availability', 'external'],
 		// 'create' is what talk_create_group asks for: opening a conversation invites people, so it is denied by
 		// default like every other operation that is not a read.
 		// Account search; read only, so the model can find who to invite or message.

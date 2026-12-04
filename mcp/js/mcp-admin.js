@@ -745,14 +745,14 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 /**
- * Access levels of Calendar: Read, then Edit adds creating, editing and moving, then Full adds deleting, transferring and availability checks.
+ * Access levels of Calendar: Read, then Edit adds creating, editing and moving, then Full adds deleting, transferring, availability checks and inviting external e-mail guests.
  * Registered in window.OCA.Mcp.Admin.levelCatalog, which src/admin/admin-levels.js reads; see that file for how tiers make levels.
  */
 (function (root) {
 	'use strict'
 
 	const catalog = root.OCA.Mcp.Admin.levelCatalog = root.OCA.Mcp.Admin.levelCatalog || { tiers: {}, tierNames: {} }
-	catalog.tiers.calendar = [['read'], ['create', 'edit', 'move'], ['delete', 'transfer', 'availability']]
+	catalog.tiers.calendar = [['read'], ['create', 'edit', 'move'], ['delete', 'transfer', 'availability', 'external']]
 })(typeof window !== 'undefined' ? window : globalThis)
 ;
 /* admin/access/levels/contacts.js */
@@ -1050,6 +1050,7 @@
 	function operationLabels() {
 		return {
 			"availability": t('mcp', 'check availability'),
+			"external": t('mcp', 'invite external guests'),
 			"dismiss": t('mcp', 'dismiss notifications'),
 			"absence": t('mcp', 'set absence'),
 			"labels": t('mcp', 'manage board labels'),
@@ -1069,6 +1070,7 @@
 	function operationHint(module, operation) {
 		return {
 			"calendar.availability": t('mcp', 'Check local free/busy availability without reading event details; starts off'),
+			"calendar.external": t('mcp', 'Invite e-mail addresses outside this server as event guests; invitations leave the server by e-mail; starts off'),
 			"activity.read": t('mcp', 'Read own activity events with period, app and folder filters; starts off'),
 			"notifications.read": t('mcp', 'Read own notifications; starts off'),
 			"notifications.dismiss": t('mcp', 'Dismiss own notifications; starts off'),

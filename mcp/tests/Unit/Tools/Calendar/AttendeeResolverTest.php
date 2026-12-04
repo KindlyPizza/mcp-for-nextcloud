@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 namespace OCA\Mcp\Tests\Unit\Tools\Calendar;
 
+use OCA\Mcp\Access\Grants\GrantPolicy;
+use OCA\Mcp\Access\Policy\PolicyUnavailable;
 use OCA\Mcp\Modules\Calendar\Composing\AttendeeResolver;
 use OCA\Mcp\Modules\Calendar\Failures\CalendarArgumentException;
 use OCP\IUser;
@@ -120,6 +122,110 @@ final class AttendeeResolverTest extends TestCase {
 		$resolved = $this->resolverWith($users)->resolve($uids, 'alice');
 
 		self::assertCount(AttendeeResolver::MAX_ATTENDEES, $resolved);
+	}
+
+	/** @return void */
+	public function testExternalAddressesNeedTheExternalGrant(): void {
+		foreach ([null, $this->policy(false)] as $policy) {
+			try {
+				(new AttendeeResolver($this->usersManager($this->users()), $policy))->resolve(['guest@example.org'], 'alice');
+				self::fail('Expected the external address to be refused without calendar.external.');
+			} catch (CalendarArgumentException $exception) {
+				self::assertStringContainsString('guest@example.org', $exception->getMessage());
+				self::assertStringContainsString('calendar.external', $exception->getMessage());
+			}
+		}
+	}
+
+	/** @return void */
+	public function testTheGrantIsReadForTheActorAndOnlyWhenAnAddressNeedsIt(): void {
+		$policy = $this->createMock(GrantPolicy::class);
+		$policy->expects(self::once())->method('granted')->with('alice', 'calendar', 'external')->willReturn(true);
+		$resolver = new AttendeeResolver($this->usersManager($this->users()), $policy);
+
+		self::assertCount(1, $resolver->resolve(['bob'], 'alice'), 'an account-only list never reads the grant');
+		self::assertCount(1, $resolver->resolve(['guest@example.org'], 'alice'));
+	}
+
+	/** @return void */
+	public function testAnUnreadablePolicyIsNotAnAllow(): void {
+		$policy = $this->createMock(GrantPolicy::class);
+		$policy->method('granted')->willThrowException(new PolicyUnavailable('policy unavailable'));
+
+		$this->expectException(PolicyUnavailable::class);
+		(new AttendeeResolver($this->usersManager($this->users()), $policy))->resolve(['guest@example.org'], 'alice');
+	}
+
+	/** @return void */
+	public function testExternalAddressesAreInvitedWithTheGrant(): void {
+		$resolved = $this->externalResolver()->resolve(['bob', ' guest@example.org '], 'alice');
+
+		self::assertSame(
+			[['uid' => 'bob', 'email' => 'bob@example.invalid', 'displayName' => 'Roberto Almeida'],
+			['uid' => '', 'email' => 'guest@example.org', 'displayName' => 'guest@example.org', 'external' => true]],
+			$resolved,
+		);
+	}
+
+	/** @return void */
+	public function testAnExistingAccountWinsOverAnExternalAddress(): void {
+		$users = $this->users();
+		$users['bob@example.invalid'] = $this->user('bob@example.invalid', 'Bob Silva', 'account-address@example.invalid', true);
+		$resolved = (new AttendeeResolver($this->usersManager($users), $this->policy(true)))->resolve(['bob@example.invalid'], 'alice');
+
+		self::assertSame('bob@example.invalid', $resolved[0]['uid']);
+		self::assertArrayNotHasKey('external', $resolved[0]);
+	}
+
+	/** @return array<string, array{0: list<string>}> */
+	public static function invalidExternalLists(): array {
+		return [
+			'not an address' => [['not an address']],
+			'the organizer by e-mail' => [['alice@example.invalid']],
+			'the organizer in other case' => [['ALICE@example.invalid']],
+			'repeated in other case' => [['guest@example.org', 'GUEST@example.org']],
+			'too long' => [[str_repeat('a', 64) . '@' . str_repeat('b', 190) . '.org']],
+			'still no plain uid typo' => [['ghost']],
+		];
+	}
+
+	/** @dataProvider invalidExternalLists */
+	public function testExternalEntriesAreStillValidated(array $entries): void {
+		$this->expectException(CalendarArgumentException::class);
+		$this->externalResolver()->resolve($entries, 'alice');
+	}
+
+	/** @return void */
+	public function testEmailShapedMissingAndEmailLessAccountsLookTheSame(): void {
+		$users = $this->users();
+		$users['quiet@example.org'] = $this->user('quiet@example.org', 'Quiet', null, true);
+		foreach ([true, false] as $granted) {
+			$resolver = new AttendeeResolver($this->usersManager($users), $this->policy($granted));
+			$outcomes = [];
+			foreach (['ghost@example.org', 'quiet@example.org'] as $entry) {
+				try {
+					$outcomes[] = 'invited:' . ($resolver->resolve([$entry], 'alice')[0]['external'] ? 'external' : 'account');
+				} catch (CalendarArgumentException $exception) {
+					$outcomes[] = 'refused:' . str_replace($entry, '%s', $exception->getMessage());
+				}
+			}
+			self::assertSame($outcomes[0], $outcomes[1], 'an account without e-mail must not be told apart from a missing one');
+		}
+	}
+
+	/** @return AttendeeResolver */
+	private function externalResolver(): AttendeeResolver {
+		return new AttendeeResolver($this->usersManager($this->users()), $this->policy(true));
+	}
+
+	/**
+	 * @param bool $granted whether calendar.external is granted
+	 * @return GrantPolicy
+	 */
+	private function policy(bool $granted): GrantPolicy {
+		$policy = $this->createMock(GrantPolicy::class);
+		$policy->method('granted')->willReturnCallback(static fn (string $uid, string $module, string $operation): bool => $granted && $module === 'calendar' && $operation === 'external');
+		return $policy;
 	}
 
 	/**

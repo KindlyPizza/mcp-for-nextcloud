@@ -63,7 +63,7 @@ final class CalendarMessages {
 	// ---- Fixed property descriptions of the schema helpers ----
 	public const PROP_UID = \OCA\Mcp\Mcp\Tools\Schema\DavCollectionSchema::PROP_UID;
 	public const PROP_ETAG = \OCA\Mcp\Mcp\Tools\Schema\DavCollectionSchema::PROP_ETAG;
-	public const PROP_ATTENDEES = 'Nextcloud account IDs (not emails); if you are not sure of someone\'s ID, call users_search first. Replaces the attendee list.';
+	public const PROP_ATTENDEES = 'Nextcloud account IDs; if you are not sure of someone\'s ID, call users_search first. A plain external e-mail address (name@example.com) is accepted only with the calendar.external permission; such a guest is invited by e-mail outside this server, which depends on the server sending invitation e-mails. Replaces the attendee list.';
 	public const PROP_SEND_INVITATIONS = 'true delivers the invitation to Nextcloud scheduling; email depends on server settings and does not confirm receipt';
 
 	// ---- Path building ----

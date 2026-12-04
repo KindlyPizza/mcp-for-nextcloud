@@ -14,6 +14,7 @@ use OCA\Mcp\L10n\Translator;
 use OCA\Mcp\Modules\Calendar\Composing\AttendeeResolver;
 use OCA\Mcp\Platform\Dav\Calendar;
 use OCA\Mcp\Modules\Calendar\Presentation\CalendarMessages;
+use OCA\Mcp\Modules\Calendar\Presentation\ExternalGuestMessages;
 use OCA\Mcp\Modules\Calendar\Composing\EventBuilder;
 use OCA\Mcp\Modules\Calendar\Approval\PreparedCalendarWrite;
 use OCA\Mcp\Platform\Logging\ExceptionDetails;
@@ -24,8 +25,8 @@ use Sabre\VObject\Component\VEvent;
 use Throwable;
 
 /**
- * Gathers the scheduling warnings of a Calendar write plan: collisions in the target calendar, participants
- * who are busy or cannot be checked, and calendars the participants already share.
+ * Gathers the scheduling warnings of a Calendar write plan: collisions in the target calendar, external e-mail
+ * guests, participants who are busy or cannot be checked, and calendars the participants already share.
  *
  * Warnings only inform: they never throw and never block the confirmed call, so a source that fails is
  * left out of the plan rather than breaking it. They name the participants and the user's own events, and
@@ -97,6 +98,7 @@ final class PlanWarnings {
 		$shared = [];
 		$suggested = null;
 		if ($guests !== null && $guests !== []) {
+			array_push($warnings, ...array_filter([ExternalGuestMessages::warning($guests)]));
 			array_push($warnings, ...$this->availabilityWarnings($userId, $timing, $guests, $this->ownSlot($prepared, $zone)));
 			if ($tool === 'calendar_create_event' || array_key_exists('attendees', $arguments)) {
 				[$sharing, $shared, $suggested] = $this->sharingWarnings($calendar, $userId, $guests);
@@ -320,6 +322,12 @@ final class PlanWarnings {
 	 */
 	private function sharingWarnings(Calendar $calendar, string $userId, array $guests): array {
 		try {
+			// External guests have no account and therefore no calendar to share with.
+			$internal = array_values(array_filter($guests, fn (array $g): bool => empty($g['external'])));
+			if ($internal === []) {
+				return [[], [], null];
+			}
+			$guests = $internal;
 			$candidates = $this->sharedCalendars->candidates($userId, array_column($guests, 'uid'));
 		} catch (Throwable $e) {
 			$this->failed($e);

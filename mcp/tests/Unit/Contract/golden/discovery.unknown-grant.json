@@ -1442,12 +1442,12 @@
                                     "items": {
                                         "type": "string",
                                         "minLength": 1,
-                                        "maxLength": 64
+                                        "maxLength": 254
                                     },
                                     "minItems": 1,
                                     "maxItems": 50,
                                     "uniqueItems": true,
-                                    "description": "Nextcloud account IDs (not emails); if you are not sure of someone's ID, call users_search first. Replaces the attendee list."
+                                    "description": "Nextcloud account IDs; if you are not sure of someone's ID, call users_search first. A plain external e-mail address (name@example.com) is accepted only with the calendar.external permission; such a guest is invited by e-mail outside this server, which depends on the server sending invitation e-mails. Replaces the attendee list."
                                 },
                                 "send_invitations": {
                                     "type": "boolean",
@@ -1570,12 +1570,12 @@
                                     "items": {
                                         "type": "string",
                                         "minLength": 1,
-                                        "maxLength": 64
+                                        "maxLength": 254
                                     },
                                     "minItems": 0,
                                     "maxItems": 50,
                                     "uniqueItems": true,
-                                    "description": "Nextcloud account IDs (not emails); if you are not sure of someone's ID, call users_search first. Replaces the attendee list."
+                                    "description": "Nextcloud account IDs; if you are not sure of someone's ID, call users_search first. A plain external e-mail address (name@example.com) is accepted only with the calendar.external permission; such a guest is invited by e-mail outside this server, which depends on the server sending invitation e-mails. Replaces the attendee list."
                                 },
                                 "send_invitations": {
                                     "type": "boolean",

@@ -21,6 +21,7 @@
 	function operationLabels() {
 		return {
 			"availability": t('mcp', 'check availability'),
+			"external": t('mcp', 'invite external guests'),
 			"dismiss": t('mcp', 'dismiss notifications'),
 			"absence": t('mcp', 'set absence'),
 			"labels": t('mcp', 'manage board labels'),
@@ -40,6 +41,7 @@
 	function operationHint(module, operation) {
 		return {
 			"calendar.availability": t('mcp', 'Check local free/busy availability without reading event details; starts off'),
+			"calendar.external": t('mcp', 'Invite e-mail addresses outside this server as event guests; invitations leave the server by e-mail; starts off'),
 			"activity.read": t('mcp', 'Read own activity events with period, app and folder filters; starts off'),
 			"notifications.read": t('mcp', 'Read own notifications; starts off'),
 			"notifications.dismiss": t('mcp', 'Dismiss own notifications; starts off'),

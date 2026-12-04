@@ -108,6 +108,35 @@ final class CreateEventTest extends CalendarTestCase {
 		$this->assertFalse($this->dav->calls[0][1][3], 'scheduling must be off when send_invitations is absent');
 	}
 
+	public function testAnExternalAddressNeedsCalendarExternal(): void {
+		$args = ['calendar' => self::PERSONAL, 'summary' => 'Revisao', 'start' => '2026-03-12T09:00:00Z', 'end' => '2026-03-12T10:00:00Z', 'attendees' => ['guest@example.org']];
+		try {
+			$this->call('calendar_create_event', $args);
+			$this->fail('expected the external address to be refused without calendar.external');
+		} catch (CalendarArgumentException $exception) {
+			$this->assertStringContainsString('calendar.external', $exception->getMessage());
+			$this->assertNoWrites();
+		}
+	}
+
+	public function testAnExternalAddressIsWrittenAsTheCalendarAppWritesAGuest(): void {
+		$this->externalGranted = true;
+		self::json($this->call('calendar_create_event', [
+			'calendar' => self::PERSONAL, 'summary' => 'Revisao', 'start' => '2026-03-12T09:00:00Z', 'end' => '2026-03-12T10:00:00Z',
+			'attendees' => ['bob', 'guest@example.org'],
+		]));
+
+		$event = Reader::read($this->dav->calls[0][1][2])->VEVENT;
+		$this->assertSame('mailto:alice@example.invalid', (string)$event->ORGANIZER);
+		$guest = $event->select('ATTENDEE')[1];
+		$this->assertSame('mailto:guest@example.org', (string)$guest);
+		$this->assertSame(
+			['guest@example.org', 'INDIVIDUAL', 'REQ-PARTICIPANT', 'NEEDS-ACTION', 'TRUE'],
+			[(string)$guest['CN'], (string)$guest['CUTYPE'], (string)$guest['ROLE'], (string)$guest['PARTSTAT'], (string)$guest['RSVP']],
+		);
+		$this->assertFalse($this->dav->calls[0][1][3], 'scheduling stays off unless send_invitations is true');
+	}
+
 	public function testSendInvitationsTrueReportsWhatWasHandedOverWithoutClaimingDelivery(): void {
 		$item = self::json($this->call('calendar_create_event', [
 			'calendar' => self::PERSONAL, 'summary' => 'Revisao', 'start' => '2026-03-12T09:00:00Z', 'end' => '2026-03-12T10:00:00Z',

@@ -87,6 +87,8 @@ abstract class CalendarTestCase extends TestCase {
 	protected array $unknownEmails = [];
 	/** Whether the availability API throws. */
 	protected bool $availabilityFails = false;
+	/** @var bool whether alice holds calendar.external, read on every call */
+	protected bool $externalGranted = false;
 	/** E-mail addresses per account id, for the guest list. */
 	protected array $emails = ['alice' => 'alice@example.invalid', 'bob' => 'bob@example.invalid', 'carla' => 'carla@example.invalid', 'dave' => 'dave@example.invalid'];
 
@@ -122,7 +124,9 @@ abstract class CalendarTestCase extends TestCase {
 		$builder = new EventBuilder();
 		$relocator = new EventRelocator($access, $this->store, $this->dav, $repository);
 		$guard = new SharedGuard($this->users());
-		$attendees = new AttendeeResolver($this->users());
+		$externalPolicy = $this->createMock(\OCA\Mcp\Access\Grants\GrantPolicy::class);
+		$externalPolicy->method('granted')->willReturnCallback(fn (string $uid, string $module, string $operation): bool => $this->externalGranted && $module === 'calendar' && $operation === 'external');
+		$attendees = new AttendeeResolver($this->users(), $externalPolicy);
 		$scheduling = new Scheduling($appConfig);
 		$listCalendars = new ListCalendarsHandler($access);
 		$listEvents = new ListEventsHandler($access, $this->store, $repository, $classification, new EventExpander(), $mapper, $dates, $time, $logger);
